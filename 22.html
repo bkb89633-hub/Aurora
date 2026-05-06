@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Explorer</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Phetsarath OT', 'Sarabun', sans-serif;
+    color:white;
+}
+video{
+    position:fixed;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+nav{
+    background: rgba(103, 166, 168, 0.8);
+    backdrop-filter: blur(5px);
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav button{
+    background: #ff4d4d;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor: pointer;
+}
+.section{
+    background: rgba(11, 111, 114, 0.8); 
+    backdrop-filter: blur(10px);
+    margin: 15px;
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.btn-toggle {
+    font-family: phetsarath ot;
+    background: #0fe6d1; 
+    color: #0b6f72;
+    border: none;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.btn-toggle:hover {
+    background: #f39c12;
+    transform: translateY(-2px);
+}
+.content-hidden {
+    display: none; 
+    margin-top: 15px;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+iframe{
+    width:100%;
+    height:300px;
+    border-radius:10px;
+    border: none;
+}
+
+img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+.n{
+    text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline>
+    <source src="https://cdn.coverr.co/videos/coverr-northern-lights-1573/1080p.mp4" type="video/mp4">
+</video>
+
+<nav>
+    <h3>🌌 Aurora Explorer</h3>
+    <button onclick="logout()">Logout</button>
+</nav>
+<div class="section">
+    <button class="btn-toggle" onclick="toggle('info1')">✨ ປັດໄຈໃນການເກີດAurora</button>
+    <div id="info1" class="content-hidden">
+        <p>ເກີດຈາກດວງອາທິດປ່ອຍກາສຊະນິດຫນຶ່ງອອກມາຊື່ວ່າ "ລົມສຸລິຍະ" ຫຼື (Solar wind)ເຊິ່ງເປັນອະນຸພາກທີ່ບັນຈຸໄຟຟ້າ
+            ເຊິ່ງພຸ່ງອອກມາຈາກຊັ້ນບັນຍາກາດຂອງດວງອາທິດຜ່ານຊັ້ນບັນຍາກາດມາຍັງໂລກເມື່ອອະນຸພາກເຫລົ່ານີ້ມາຮອດໂລກ
+            ສະຫນາມແມ່ເຫຼັກຂອງໂລກຈະເຮັດໜ້າທີ່ເປັນຄືກັບກຳແພງປ້ອງກັນບໍ່ໃຫ້ອະນຸພາກນັ້ນພຸ່ງເຂົ້າສູ່ໂລກໂດຍກົງ.
+            ແຕ່ຢ່າງໃດກໍ່ຕາມຍັງມີອະນຸພາກບາງສ່ວນທີ່ຖືກດຶງດູດເຂົ້າໄປໃນແຮງດຶງດູດແມ່ເຫຼັກຂອງໂລກເຊິ່ງລວມສູນຢູ່ບໍລິເວນຂົ້ວໂລກເໜືອແລະຂົ້ວໂລກໃຕ້
+            ເມື່ອອະນຸພາກເຫຼົ້ານັ້ນພຸ່ງສູ່ຊັ້ນບັນຍາກາດຂອງໂລກກໍຈະເກີດການປະທະກັບໂມເລກຸນຂອງອາຍແກັສຕ່າງໆພວກເຮົາຈະເອີ້ນພາວະນີ້ວ່າພາວະ:"ຕື່ນຕົວ"
+            ແລະເມື່ອມັນຄາຍພະລັງງານອອກມາໝູນຕ່າວຄືນສຸ່ພາວະປົກກະຕິມັນຈະປ່ອຍພະລັງງານໃນຮູບແບບຂອງແສງທີ່ພວກເຮົາເຫັນນັ້ນ
+            ຖ້າເຫັນຢູ່ຂົ້ວໂລກເໜືອຈະເອີ້ນວ່າ:"ແສງເໜືອ" ຖ້າເຫັນຢູ່ຂົ້ວໂລກໃຕ້ຈະເອີ້ນວ່າ:"ແສງໃຕ້".</p>
+        <img src="WhatsApp Image 2026-05-05 at 11.16.53.jpeg">
+    </div>
+</div>
+    </div>
+</div>
+<div class="section">
+    <button class="btn-toggle" onclick="toggle('info2')">📍 ສະຖານທີ່ໆສາມາດໄປເບິ່ງAuroraໄດ້</button>
+    <div id="info2" class="content-hidden">
+        <p>ປະເທດທີ່ສາມາດໄປເບິ່ງແສງເໜືອໄດ້ມີ: Norway, Finland, Iceland, Sweden, Russia, Canada, Greenland, Alaska(USA), scotland, Denmark.</p>
+        <p class="n">1.Norway<img src="https://tse1.mm.bing.net/th/id/OIP.mD3DewGmtgKxtf4hGQp6gQAAAA?r=0&w=300&h=240&rs=1&pid=ImgDetMain&o=7&rm=3" width="20px">(ສະຖານທີ່ໃນNorwayທີ່ສາມາດເບິ່ງເຫັນແສງເໜືອໄດ້ຄື:Tromso, Lofoten lsland, Kirkenes, Svalbard, Alta, Narvik.)</p>
+        <img src="https://www.rentacoat.com/wp-content/uploads/2024/06/shutterstock_1919091629.jpg.webp">
+        <p class="n">2.Finland <img src="data:image/webp;base64,UklGRjgDAABXRUJQVlA4ICwDAABQMACdASrIARUBPp1MokylpCMiJN9YELATiWdu4XPw/Z+DUK/Qg/UnLALKx8MAUeh5pEa7PhjntqDckDMMcazV0HBzdfm35t+bfm1ZeWInvH2D8uGlFURe6Trh02pCGAr8DTi2ZRVEXuk64dNqQhgK/A06vJ1V7h03WqGfj5fNN4JlJBzWQ8oZ+T8n5PrkGBYB6tbosYywFgLAWAr7cmQB5j6H+VLYaQ04ztRrg5gfCXEBCNtB47DTTB6Dx2G5DDchhuQw2Mza1REiflAzZPyfk/KYuk64dN1qhn5Pyfk/J+T8n5Pyfk/J+T8n5PygbCw/a2TymLwzTIGMgYyBinj/RbqXsbuPoMvZTEay9bWz20BwNE69jdx9Bl7YPof5Uthpo5Iy3vgJTBKENJ1cMLYTpVLD9sP2uBZJo2x6N5D6Rrkmk64dN7hvCHANBzVySsBYCwFgLD2CpwksXp8C0m61Qz8n5QfGk6TkXNTWUWJe6Trh03OOXaRXSdayY4QmVglqhn5PyfEu6UTwkAD+9dg1ycEDrvVAEu8ctdn+yzLBX/onbyH4n91s+PM1fYrVmjPgPQtiw7AlBJbLBh9iKezmwf//yr9ukX7/5ovLcKXlBEqxbA4tSEDbFXq2BSFSI8RAJkGoBoBDFggAEwjb+FQ5EQCWkttzYU0Ai0NRrA5gBeQfaGxCXHWULCDJ5ywZmL8c7+xlXeRtf7pPxGsI/4jX/0mz4RVsd922g4qGVZcePBd0Vi2WYvtKbkLcM7Nh2ebKZvPfih7/Yyt8f8Ke5p4aqIm34LsLjhgNGXGws/g1Hd04BEwgUxmDDWQmt858/AgUxBcE8+EznPCCCOckpQc6oW1O/fMf1/r8OttBFldTsN4kQDd673v/nznEctIL9e/cWPDHlN5ik3FmG1Ir7Eiw9PwX7Z4W+w9t3WyntSg/4mU7+B7AANYmrHnfi0zdwplhMJRXxHIggYMQQGz7i8BEK8OxBdo9pusW9uvu8kIAB3XyKxpiAQRspHiaytHAFmnt3OuYAqBJJRgBKCEgmhbGFByAAEQQZqvzexGQc+HLU/rkQ5MSA5NXghgAAA==" width="20px">(ສະຖານທີ່ໃນFinlandທີ່ສາມາດເບິ່ງເຫັນແສງເໜືອໄດ້ຄື:Rovaniemi, Lapland, Saariselka, kakslauttanen, Levi.)</p>
+        <img src="https://gti.images.tshiftcdn.com/11666514/x/0/arnarstapi-winter-ice-snow-snaefellsnes.jpg?ixlib=php-3.3.0">
+        <p class="n">3.Iceland <img src="https://th.bing.com/th/id/OIP.QPcdQO4zkguJhTgcSzuTpQHaD5?w=297&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" width="20px">(ສະຖານທີ່ໃນIcelindທີ່ສາມາດເບິ່ງເຫັນແສງເໜືອໄດ້ຄື:Reykjavik, Thingvellir National Park, Jokulsarlon, vik, Akureyri. )</p>
+        <img src="https://gotogethertravel.com/wp-content/uploads/2025/07/frozen-lake-sunrise-finland.jpg">
+        <p class="n">4.Sweden <img src="data:image/webp;base64,UklGRhQDAABXRUJQVlA4IAgDAADQKwCdASqfAQ4BPp1OokwlpSMiJV/IALATiWVu4XExA2E/zn8gNud6l+Hm4AwwL8b9x3vV/gHOAbgD9QP8B7O38l/YDWSfRm8q6/jhDcqll6NRRRIQoYMpBbhpZe7EOpOTud9RkhkJtuGll7sQ6k5GEFKMa1TuiHUnJ3RDqAhP2FntuGll7sQ6k5OOLtQ3QvdiHUnJ3RDqSGEEqblSy92IdP3Xcp6CutEBTrRAAHSuJbsNFiMlG1TbLsA6e/grrRAU60QFOtrdhfYojkcpRsxQKfxfYojkcjvAD1Sy92IdScndEOpOTuiHUnJ3RDqTdH+AnqfVbEmDzyRn79HokMc1q6JSGJMHnkjP8pk5fygPYLK23DSbhBKlL1mKBT+L7FEY17wAVdevUbWqd0Q6k5O6IczPryorM7oh1Jyd0Q6khhBKm8WEjqTk7oh1JyMIKUY4BNtw0svbsmTSy9yyi/1HHDXgB6pYYAD+/LffQX90YEeJKVBR/PmFt5c3xg+1Pubv1wuAfUQzeDf73lGXeX8G/7mQzDrhxL1L4KJJCMQR4hgW6/h9uPi7Z47R6MTqz+Kvz4fyRobi0Dq9KfEsSsHcyeTnPgD9uv1gnpccgK09hoasgTXJBNmHgIxH8OVbcD04+1uVkfq8AOHJvbtgBqnVfR/iVDkDSSpYKLMKVbZXN6n3eIvts02OtCiP2SRZtv4Da9/81PD+KLItchCy8S8SKkwTw8MqTgE/IhHfB2atWBngmyvZsera3cwRCNOBjoh6AAAQ3ABMRfmzDHlrSqUS5u7USigyhjlte6kw9QyO9D1HgNkpSADeq6DXQbPjATS0NcMmLgXkpD7Ray2ibXHpyu9tUItfBXynpAvndqcoM2vLS3xdmT6bCMjw25fA+F//T/pTnWt0tW7SWMCV/AiIWyBMMeAi0t+dCOGKfYvjIVjMx6vSVHhspr3mRaLPq9JUeGyYHBWhrgJieBYbqWqcAI0htgAAAAgIP/SAC4gaqgCSCzMhUMATRdJyAKldhJ2GV4WVkAAAAA==" width="20px">(ສະຖານທີ່ໃນSwedenທີ່ສາມາດເບິ່ງເຫັນແສງເໜືອໄດ້ຄື:kiruna, Abisko National park, Jukkasjarvi, Lulea.)</p>
+        <img src="https://artralux.co.th/wp-content/uploads/2023/11/%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7%E0%B8%AA%E0%B8%A7%E0%B8%B5%E0%B9%80%E0%B8%94%E0%B8%99-18.jpg">
+        <p class="n">5.Russia <img src="data:image/webp;base64,UklGRggCAABXRUJQVlA4IPwBAAAwIwCdASqQAQ4BPp1OokylpCMiI/+oALATiWdu4XYA/Z1eN+wA/wFx/3YAAxiiaOMXN0cYubo4xc3Rxi5ujjFzdHGLm6OMXN0cYubo4xc3Rxi5ujjFzdHGLm6OMXN0cYubo4xc3LKY81LnvIJUL2rXThdz3kEqF7Vrpwu57yCVC9q104ZH4Z3Vld5pKGJAYFwXEgMC6dCIEwJCLZS9dQ4mZWPnlrGLm6OMXN0cZcViaOMXN0cYubo5DO/lebo4xc3Rxi5Nuo1jD8vxDUglQvatdOF3PeQSoXtWunC7nvIJUL2remnwOi42ITK5G+PmkfgRo4xc3Rxi5ujjFzdHGLm6OMXN0cYubo4xc3Rxi5ujjFzdIGT72ZI51DT3yoN8HUf2AAD+/4MgAAAAAAAAAAAudmf+MjPvdV/9a7/mfPY/31/8U6NfsGn3mbryDfacevIN9px68g32nHryDfacevIN9px68g32nHryDfacgvizO2dkBo5TdGzJf4WqSZ2y6Loco5N32UJLs9DZN32UJLs9DZN32UJLs9DZN32UJLqoAAAAAAABnxAAAAAADh9flp+KvrnhoWc3+9ZSLBtD37ODf+SPXeLB52BZE+AFEPy1EP35MdUx58TXrnc23C6y3ErwKnNtwustx160lBwAAAAAAAAAAArnHSQAAAAA" width="20px">(ສະຖານທີ່ໃນNorwayທີ່ສາມາດເບິ່ງເຫັນແສງເໜືອໄດ້ຄື:Murmansk, Kola peninsula, teriberka, Arkhangelsk, Yamal peninsula.)</p>
+        <img src="https://tourism-russia.com/wp-content/uploads/2020/10/russia-winter-snow-ural-wallpaper.jpg?w=1024">
+        <p class="n">6.Canada <img src="data:image/webp;base64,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" width="20px">(ສະຖານທີ່ໃນCanadaທີ່ສາມາດເບິ່ງເຫັນແສງເໜືອໄດ້ຄື:Yellowknife, Whitehorse, Churchill, Fairbanks.)</p>
+        <img src="https://img.kapook.com/u/2020/pattra/pat202001/travel202.jpg">
+        <p class="n">7.Greenland <img src="data:image/webp;base64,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" width="20px">(ສະຖານທີ່ໃນGreenlandທີ່ສາມາດເບິ່ງເຫັນແສງເໜືອໄດ້ຄື:kangerlussuaq, liulissat, Sisimiut, scoresbysund, Nuuk.)</p>
+        <img src="https://img.kapook.com/u/2018/Tanapol/travel/july/greenland/r1.jpg">
+        <p class="n">8.Alaska(USA) <img src="data:image/webp;base64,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" width="20px">(ສະຖານທີ່ໃນUSAທີ່ສາມາດເບິ່ງເຫັນແສງເໜືອໄດ້ຄື:Fairbanks, Anchorage, Denali Nationl park, Coldfoot, Wisconsin.)</p>
+        <img src="https://cms.dmpcdn.com/travel/2021/08/04/015eeae0-f53d-11eb-9eff-7bf613903dbc_webp_original.jpg">
+        <p class="n">9.scotland <img src="https://th.bing.com/th/id/OIP.Q4KV2p3ZzVo96gshE8AVeQHaEc?w=307&h=184&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" width="20px">(ສະຖານທີ່ໃນScotlandທີ່ສາມາດເບິ່ງເຫັນແສງເໜືອໄດ້ຄື:Isle of Skye, Shetland lslands, Orkney, Inverness, Cairngorms National park.)</p>
+        <img src="https://tohtei.com/tohtei/wp-content/uploads/2012/05/glencoe.jpg">
+        <p class="n">10.Denmark <img src="data:image/webp;base64,UklGRpwEAABXRUJQVlA4IJAEAACQLgCdASpiASMBPp1KoUwoJCMiJX/IAQATiWVu8p97+8rnx6V5U2y24C6aE78kPwl5S4bp9wHze/ADDAPWX/ADUAPYA8rq/0ArbsOJttpOHrK+bQAL4bdVvb9SenvTaGLtihmB818NurOTpaqzwA4ua990E0zBa+nLlwhvJt8Q6sXOuTyclO9F7HemaglIn4jr0HVvcttTcqaTuxDqxb3LKTBt9w2B818L/wlt1rn85F9igRfwYUCS2grPiyM+WmaTpabQ1WiAp14ACUJzNh8YmhjO17WhShH45HahifI1c18QPVTSdygo55//nL+z5y8azs4y8A1tcw96ICnXgAJQl2S1pQU6+kqsX3Pr0Laz/Esw3fKUd1nb7y3w8y9IYuNGd2vgLSIIyUvVSnTlwhofl9J3XodVvcsoVdRpPjXIdWd2vhhDP+s+AbdQpFVUw8p967vJTYZLrSujjvdioJNml377fyu1DOUPQCD+WR7I24ZrsqfMasLTe7ad1lAA/u8An7VOuG0rf/sHcidFfu7PzMJPsk9GMwvAh8ZrepPH99EwZ5CzgpRg+UmDQ/xek954g6IvYf9dI2sl91e8rJugxCmba2f5uP+6kKAm94jDYOrpvtNV0nOTAHpzKT7U3MBa7fnohiGvngH7P1Tgm2p54i9tqczBcd+CmCDVXjL22aRIjfW+IeHZv9HjK50kxu+xvhBw9cgFRT590QWcSou6guIM5UVeoITqefLShuEnIAASKmU/iJ3SWtnmDAADJQrdHlKuUGR3pIABLKE4NZ/eczTBsV8bycfBYh/4uZ/aQwqQZftIVxRwhN/H5fIXEhHlP4cek2+8gQ90Tv2re3CmG2dHKaqGv7oXuO9FK6Bhh5noYxA7s9mn8iXMo/aY0IuB/tIXcx+btdQGAWaBYmDCSgOhew1d7txn+uR+hIwjCqUU4YVTixdKoD49HxZUm+AxlcFVlLEIM9xT983x4huli8i/vKGAF4vDRxFHlV2YFK0aM+MgAAAAAALo+/cPPe7FQCSgYKG2vPjxMFPkCpAlPNF1bzxJ/EUZDr+wFkxOOEl0FrP+ghvfk/NaWk3jLrrIAB7cSlA3ykwZ0R/eI/pJl/nGvWjLYERIF8hS4f0sM0+GGufzr2K8hO2KMfmI88lAVOU+3C1AZ2uZ8FkxN+Fgj4jb9KRITQAUdEQUoCgAwWSwafzWlhr+M6U3lDTLRXF99mdutYrYqMNGe5FPY5X7sHXCbxK/cgYCsL7sJr3jhDSq8+aIfwFojydQtyREYtn+XxnEZe/Cn919TyGBA0BEe7LH18/wIsw6+n08XogA+FAUtXnbiHcSNPpkrHUPRpciQyjlWj2EvenkvbKQJgQCowP0gjTmWr3Wz9w/dVkbDoMsGAgqdUta1Jz3wWrsIkHfJ19+R7v6QCgCmv9PAUqecq63XrzHM9PzrQl0VwnjH6+bkeAjGQTvlgRS43jLXPWvblITe/fg7StSAF7bWQb+frgtvdSCeW8JLxkSPHCAEI3SMYvBcJcafhwMDM3LhSmpRZ9+73rgymAEhscIf/4A" width="20px">(ສະຖານທີ່ໃນDenmarkທີ່ສາມາດເບິ່ງເຫັນແສງເໜືອໄດ້ຄື:Copenhagen, Bornholm, Skagen.)</p>
+        <img src="https://images.ctfassets.net/szez98lehkfm/7FOqMjskTL4iy1YHCxWUKf/a9276d7e144ed7e74db130349e16f8af/MyIC_Inline_56504" alt="">
+        <p>ປະເທດທີ່ສາມາດໄປເບິ່ງແສງໃຕ້ໄດ້ມີ: Newzealand, Australia, Argentina, Antarctica</p>
+        <p class="n">11.Newzealand <img src="data:image/webp;base64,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" width="20px">(ສະຖານທີ່ໃນNewzealandທີ່ສາມາດເບິ່ງເຫັນແສງໃຕ້ໄດ້ຄື:Wellington, Auckland, South lsland, Stewart Island.)</p>
+        <img src="https://www.acnews.net/userfiles/Skylark%20Cabin%20in%20winter%20(Credit_%20Chucky%20Creative)%20.jpg" alt="">
+        <p class="n">12.Australia <img src="https://th.bing.com/th/id/OIP.XqdKu1-wPdNyzue1n5kxzQHaDt?w=345&h=175&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" width="20px">(ສະຖານທີ່ໃນAustraliaທີ່ສາມາດເບິ່ງເຫັນແສງໃຕ້ໄດ້ຄື:Syney, Melbourne, Hobart, Tasmania.)</p>
+        <img src="https://www.sydney4thai.com/wp-content/uploads/2018/04/012-%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7%E0%B8%AD%E0%B8%AD%E0%B8%AA%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B9%80%E0%B8%A5%E0%B8%B5%E0%B8%A2%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%87%E0%B9%84%E0%B8%AB%E0%B8%99%E0%B8%94%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%B8%E0%B8%94-snow-Australia.jpg">
+        <p class="n">13.Argentina <img src="data:image/webp;base64,UklGRhgLAABXRUJQVlA4IAwLAACwQgCdASpdAQ4BPp1OoUylpCOiIhn5oLATiWVu4W8g9QEGhJ/ICYxfg772dwPz0Wm109uz7/QeDfjN+PZwWMu0n6Z4x2SPxY1AvaHmmvKeb/y/oBewH1LvfP8v0A+xXRh/wPAb8u/1XuB/oj0Lc4H1B7BH6/emz7JP2n9lT9jRgHFFsciLhSavxj9nG/REXCk1fjH7ON+iIuFJq/GP2cb9ERcKTV+Mfs436Ii4Umr8Y/Zxv0O5j2E3ktYlX4gpbzsik6gmTxOUvtynMWmbsileFJL6QnMYtZ/ulgLAV470kaIts/J0Bx+fWAuYKBhlDY25W2b5eZ6NJmgykV+p/Zxu2MLPRstNoIDEpnn6i/XYnHrOjbvFpT3f/8EV2bRGqZRRABv0RFwpNXSdTkyQ/g73b8db1X/xJ4iGTjKxX2V1kav+1LMBIUt2NbSkX4x+zjfoc6APHu1sQfxdSEb7rrNhJG7YVpEp31rOV1i20pNXzIRP19oAhOYxaxKvwzwBkfZjFrEq/EFKAIVcUZNjwvGk1JqTUmpNSaCUmr8Y/Zxv0RFwpNX4x+zjfoiLhSavxj9nG/REXCk0V79n10UoAhOYxaxKvxBSbNun88eSzEhcpJfSE5jGu9PFAWJwB4Dbu0ETVCTP57pS1kjLNh9JLjLJg04QnWryTq38pe98X7KY2HNTtIHrHadifY9AMr0atmNk+LTkzzItLijRC2KIAAD++lu//kp4vQ25av/CswlU2KHCkACZApAAAAAAAALs/9KQWR8gnBhxQTRbmqOAdthr9+rkg4EISu3CPvu32OlU+dHxN12cCX40yeQG6jWNzlpXLyDDmNxTKzJa0Tq6Rq0gbnqsmaPkRGObPOwZBK1LPC4PnPbDpEgcQssIQEovZ4AdLtbb9j250a0hAS31yfrrN2cnxnyQ0aU4dt1y0N654aWZAa3riSQv6XGmNEDfdOJ/rywkAW9QackoU1q3coC37BSEtGgudXHWMtoiq9PQd7cDia3DUs0SB17XHkkjKjcSzVmxuPj6xY5d0R8MkiZeMxEVaG3cdjmiitMkv7aKcLmNu1afwfl6tp43t9Sz+XmB/1/Yst4AvT77Efsebmsby0q6/MbDxPQ/JqDIPZfwcXgRErh0WOZYvxL64tqBcmCJEXuNX1bPOsNxCOxgZOk+Pn2H0z0CaoqhI09efGJ2FRmi/9AhsO6VomNhlEHMgRq8a6NY9hvFma026erqg9LGc88+A/iq0VVS+WZw6qVPCsFmcc2umNWJ1MU+P3Gjfih7cOjR8bQFisie39z2TwTu/8s1LeWqnWCp0koKaztRGdVFccj4GDLpruV5xcwBxaq5W/DFhjFnf3Sl77SEF72j75B9HI9/OWuxUQvdeYarki9uswvM8nfC3gC/nXL1NnwKi9uvoYFU6sNEekeH6g6aU8q3H3vpxKIJvvu6KH2O7L7grpe2hL2gFGCd8Zbu1Um5V7cfI4HAdUHHAcAhf1mVZqin8FD7s/vfvBYfcQpTOYzm0zGdMCw9m2uMg5CpGOXa+0FGIZ3/EBSPU8S5OjitjhDgAUFo81brzNcwQVam8ekyS6ft8no7YHYRaD7Oo4pZN7MdOYDxw8TUkS0kUmU103WYmB3uRaVSHLXPXXapvxu62pHq8m6xBwl9tEKlcCxRI2l8ECmQsUTE49awMqmf0fmpM/Ckj+bJpWXjkNRK1Hn3qtB05aerXiE5u9hqL+YcbMh2KRqvhVStn/9IThnQl7stSK/zlx2FZDamuf1hhKQw9xiwR2WLH2m+x56BgSQA9CZyUJeWkoXtsLavAvQ8ZNBpz5adDlOhMncvWBagN/JgAfMsh8e0owHt4AsemIna/Tt01/aX4dd43rUlPCxA8QFlUA02h28U+3Mrr7jCxx7HQ7Y3jPgvHSfXIx3ym2eCBUDVnXIMfeeIYDDUX4aCLXY393hXoFgrXpk9xxlZSxe8pQtXAou9Zjvxo20CyzhU5XdsMyX8kph+pxAPa8eTOP655VWvuonhtmnjOytKMybZjr7Wqg5rHcuQSixKv9iM2Yat+k34hJWVgwd+qQC5G2FKJO1AzpqQDbZRn4L4AKUNt+7G0tvjYdzf+pN4dNO3+td7R1ozdlccDVCtlJvv7mAw0cPcrNEHoAx9d7sNZAKKJLr4/2QYWl9USzly+s9GdMPu4rgVGJWUtcjGJc9XiXuL9UXYAQe4Zn4mc25gn/nvaPoRMh2PynSKNtilNMbVC8V3OvfQ/m3dcbeQ76+WZPkI7c8BNEKCX6waVMmLPGFMPrAps1kAgolQuwj5XSrT6Bd2i9QJgdENqQS4Bqz4lKPa2z2AJ4HImUwhNgL4D3FC3f8sCxVRF4d7SrjKA/BIkL9f0NpYcck+Sz9eUh4tevdBsxjqonbHLWO+2F/JaorXmwT+CyskXnRrfmq4eWu7TTRcFVGnRqEh58t8blhok4wXF6NkfcSs7m/rGIrQUgi0l6g6jjMdNGfjMoQBBMKQKmlC9tNQkQI6fsgwrzjg7UeIX2EFdzFUyv3/8mRUAPMM0hIYL8CRF2y1oiDI8ubVRSfSREUKGn9Cb5Rm7Y5c8lcMxVbijqXnsdbidG6+Iabs2yxf28PUiAYA4iwH2gNaWxfS3SNxVEqoXX9arMzifepmw6Y7VArTwiNE6jCPS+tu6qR9t9oAElDvCsY4mZqkCwxSATTXx8f+Sn4LoATtdKjpCZZIsoumfI0PQzPserpAEkjzrUCZYl4oOZQtiADjC2mt6MJFtXz45RmT8yUk5NMaaztIkSWdI62fhgmXloiAAAjAgAAAAAAOD2G7nM498H/w3Rxseh8+3v7ET2pnK66cgyz2Okqu3oL4nC0rYG1emXdJRdtUL4F8RFieZrwKQB3TagTxTmHnluxqG/8wQRG1UckIKUjrpsdKi2uvjz6lRh+xr4Rw156wEmi7ow7jGSGlPMjBcwcH/33VRgFzBf5mfcXe/484sE4GKl7/l1if0PDR98woO4s7rBYtwyDtfilmm3DUcKDxGGKM/Vy6H1lg9M8g8xebP52EWaZddbRbsN+4Jhkp9tgrdJI8M4Utd+FkrOpO3WjVFLSduE22O1tjGnMfZrvLJ9c95fdlH5h1EQ8UdguCo44FD8nqDGU99HxsN5LiGhDUq+keYf9/1u1fa8098UBiI/w/OwF3LDmAHtSN2Rx42w6jzkgj6A/VlZgGtQEjU6LVpLKyzhJD9XZrr0fUfcgxhLK/sUogkDGdaoaf6mdQXgIPA5fA+GXPQBIwkf8xOeuubGgN/f1RGMqPvmk+UhjBe5tW46ZmST5XngERNibtZ4HD66JrnrhXLuNRIQk/mXcKjV6NH9LQTNITMvmT3Pg7/Pb+DWmTznBTZS5pgdOFSTKQ3lf4j0/NEMT85c7f1UFApwjCPEAKPGppPxZzarLXqki3lqTdQWfIqmYoofn2Pxk4I2ht0WVVi0kWvkcJkGCrmW+huZSwCoJssyS+dSq+X0ZzJ8qdgU22lPV7iml1vhhnrUY6ahvz57gPG/cJqAMU9RRrNxUlUmBgu1siI9w7wKIfOCQaJ5gdX5FHrnkez7X35T+kNMLnt/NnzmtyigZ4l7mpSH24wz+qiy5SS4cCWTTpmlfx6n7I+8F6Datu+kgMqnt+FrX5OTwHE0ecJiEj2wHfpl84BE/Iq/aAtCGhVMJrRCgWaegrKuoZAR0zt7fWI8+b8x9A+wqxTD8Li9fk6xU/2/ULQcmJwvO0O7bot1xjr3e3Tj0MvRar/1RZvYQAAA==" width="20px">(ສະຖານທີ່ໃນArgentinaທີ່ສາມາດເບິ່ງເຫັນແສງໃຕ້ໄດ້ຄື:Ushuaia, Patagonia, EI Calafate.)</p>
+        <img src="https://cms.dmpcdn.com/travel/2022/12/20/059b9250-803f-11ed-9419-eb61f4e846ad_webp_original.jpg" alt="">
+        <p class="n">14.Antarctica <img src="https://th.bing.com/th/id/OIP.pGAnCu1v8TINEpCL5Gy70AHaFq?w=223&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" width="20px">(ໃນAntarcticaສາມາດເບິ່ງແສງໃຕ້ໄດ້ໃນທຸກທີ່ເພາະເປັນຈຸດໃຕ້ສຸດຂອງໂລກ.)</p>
+        <img src="https://thaipublica.org/wp-content/uploads/2020/03/antartic_heat_wave.jpg" alt="">
+    </div>
+</div>
+<div class="section">
+    <button class="btn-toggle" onclick="toggle('info4')">ປັດໄຈໃນການເກີດສີຕ່າງໆໃນAurora</button>
+    <div id="info4" class="content-hidden">
+        <p>1.ສີຂຽວເກີດຈາກການປະທະກັນຂອງກາສ"ລົມສຸລິຍະ"ກັບ"Oxygen"ທີ່ຢູ່ສູງຈາກໜ້າໂລກປະມານ100-200km.ເຮັດໃຫ້ເກີດເປັນສີຂຽວ</p>
+        <p>2.ສີແດງເກີດຈາກການປະທະກັນຂອງກາສ"ລົມສຸລິຍະ"ກັບ"Oxygen"ເຊັ່ນດຽວກັນກັບສີຂຽວແຕ່ວ່າຕ່າງກັນເພາະສູງຂຶ້ນໄປອີກປະມານ300km.ເຮັດໃຫ້ເກີດເປັນສີແດງ</p>
+        <p>3.ສີຟ້າ/ສີມ່ວງເກີດຈາກການປະທະກັນຂອງກາສ"ລົມສຸລິຍະ"ກັບ"Nitrogen"ເຮັດໃຫ້ເກີດເປັນສີຟ້າ/ສີມ່ວງ</p>
+        <p>4.ສີເຫຼືອງເກີດຈາກການປະສົມກັນລະສີຂຽວກັບສີແດງເຮັດໃຫ້ເກີດເປັນສີເຫຼືອງ</p>
+        <img src="WhatsApp Image 2026-05-05 at 11.17.47.jpeg" alt="">
+    </div>
+</div>
+<div class="section">
+    <button class="btn-toggle" onclick="toggle('info3')">🗺️ ແຜນທີ່ໂລກເບິ່ງປະເທດທີ່ສາມາດເຫັນAuroraໄດ້</button>
+    <div id="info3" class="content-hidden">
+        <iframe src="https://maps.google.com/maps?q=Iceland&t=&z=4&output=embed"></iframe>
+    </div>
+</div>
+<div class="section">
+    <button class="btn-toggle" onclick="window.location.href='3.HTML'">💸ງົບປະມານໃນການໄປເບິ່ງAurora</button>
+</div>
+</div>
+<div class="section">
+    <button class="btn-toggle" onclick="window.location.href='4.html'">⏰ ເວລາທີ່ດີທີ່ສຸດໃນການໄປເບິ່ງAurora</button>
+</div>
+
+<script>
+if(localStorage.getItem("login") !== "true"){
+    window.location.href = "login.html";
+}
+
+function logout(){
+    localStorage.removeItem("login");
+    window.location.href = "1.html";
+}
+function toggle(id) {
+    var content = document.getElementById(id);
+    if (content.style.display === "block") {
+        content.style.display = "none";
+    } else {
+        content.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

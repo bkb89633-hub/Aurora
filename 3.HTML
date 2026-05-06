@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Travel Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060b12;
+    --border: rgba(100,200,255,0.1);
+    --border-south: rgba(255,150,80,0.1);
+    --aurora-n1: #00e8cc;
+    --aurora-n2: #6e54b5;
+    --aurora-s1: #ff9040;
+    --aurora-s2: #e040a0;
+    --text: #d5e8f8;
+    --muted: #6a8faa;
+    --gold: #f0c060;
+  }
+
+  /* ... (CSS ส่วนเดิมไม่ได้เปลี่ยนแปลง) ... */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'phetsarath ot', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 44px 20px 70px; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: radial-gradient(1px 1px at 5% 10%, rgba(255,255,255,.7) 0%, transparent 100%), radial-gradient(1px 1px at 20% 35%, rgba(255,255,255,.4) 0%, transparent 100%), radial-gradient(1px 1px at 40% 6%, rgba(255,255,255,.6) 0%, transparent 100%), radial-gradient(1px 1px at 65% 20%, rgba(255,255,255,.35) 0%, transparent 100%), radial-gradient(1px 1px at 80% 8%, rgba(255,255,255,.55) 0%, transparent 100%), radial-gradient(1px 1px at 30% 55%, rgba(255,255,255,.3) 0%, transparent 100%), radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,.4) 0%, transparent 100%), radial-gradient(1px 1px at 12% 78%, rgba(255,255,255,.3) 0%, transparent 100%), radial-gradient(1px 1px at 55% 88%, rgba(255,255,255,.4) 0%, transparent 100%), radial-gradient(1px 1px at 75% 65%, rgba(255,255,255,.5) 0%, transparent 100%); pointer-events: none; z-index: 0; }
+  .aurora-top { position: fixed; top: -60px; left: -5%; width: 110%; height: 280px; background: linear-gradient(180deg, rgba(0,232,204,.18) 0%, rgba(110,84,181,.13) 45%, transparent 100%); filter: blur(35px); pointer-events: none; z-index: 0; animation: aN 9s ease-in-out infinite alternate; }
+  .aurora-bottom { position: fixed; bottom: -60px; left: -5%; width: 110%; height: 240px; background: linear-gradient(0deg, rgba(255,144,64,.14) 0%, rgba(224,64,160,.1) 45%, transparent 100%); filter: blur(35px); pointer-events: none; z-index: 0; animation: aS 11s ease-in-out infinite alternate; }
+  @keyframes aN { 0%{opacity:.7;transform:scaleX(1) translateX(0)} 100%{opacity:1;transform:scaleX(1.06) translateX(2%)} }
+  @keyframes aS { 0%{opacity:.6;transform:scaleX(1) translateX(0)} 100%{opacity:1;transform:scaleX(1.08) translateX(-2%)} }
+  .container { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 48px; }
+  .title-sup { font-family: 'phetsarath ot', serif; font-size: clamp(.65rem,2vw,.85rem); letter-spacing: .35em; color: var(--aurora-n1); text-transform: uppercase; opacity: .75; margin-bottom: 8px; }
+  .title-main { font-family: 'phetsarath ot', sans-serif; font-size: clamp(1.8rem,5.5vw,3rem); font-weight: 600; line-height: 1.2; background: linear-gradient(135deg, #fff 0%, var(--aurora-n1) 38%, var(--aurora-n2) 68%, var(--aurora-s1) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 10px; }
+  .subtitle { color: var(--muted); font-size: .9rem; font-weight: 300; line-height: 1.7; }
+  .divider { width: 110px; height: 2px; background: linear-gradient(90deg, var(--aurora-n2), var(--aurora-n1), var(--aurora-s1)); margin: 16px auto 0; border-radius: 2px; }
+  .section-label { display: flex; align-items: center; gap: 14px; margin: 42px 0 14px; }
+  .section-label .line { flex: 1; height: 1px; }
+  .section-label .pill { font-family: 'phetsarath ot', serif; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; padding: 5px 18px; border-radius: 30px; white-space: nowrap; }
+  .north .line { background: linear-gradient(90deg, transparent, var(--aurora-n1), transparent); }
+  .north .pill { color: var(--aurora-n1); border: 1px solid rgba(0,232,204,.4); background: rgba(0,232,204,.07); }
+  .south .line { background: linear-gradient(90deg, transparent, var(--aurora-s1), transparent); }
+  .south .pill { color: var(--aurora-s1); border: 1px solid rgba(255,144,64,.4); background: rgba(255,144,64,.07); }
+  .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 0 70px rgba(0,232,204,.05), 0 0 140px rgba(110,84,181,.05); background: rgba(12,20,34,.85); backdrop-filter: blur(12px); }
+  .south-wrap { border-color: var(--border-south); box-shadow: 0 0 70px rgba(255,144,64,.05), 0 0 140px rgba(224,64,160,.05); }
+  table { width: 100%; border-collapse: collapse; min-width: 740px; }
+  .north-head tr { background: linear-gradient(90deg, rgba(0,232,204,.09), rgba(110,84,181,.12), rgba(26,159,255,.07)); border-bottom: 1px solid rgba(0,232,204,.22); }
+  .south-head tr { background: linear-gradient(90deg, rgba(255,144,64,.09), rgba(224,64,160,.12), rgba(255,204,68,.06)); border-bottom: 1px solid rgba(255,144,64,.22); }
+  th { font-family: 'phetsarath ot', serif; font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; padding: 17px 15px; text-align: left; font-weight: 600; white-space: nowrap; }
+  .north-head th { color: var(--aurora-n1); }
+  .south-head th { color: var(--aurora-s1); }
+  th:first-child { border-radius: 15px 0 0 0; }
+  th:last-child  { border-radius: 0 15px 0 0; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background .18s; cursor: default; }
+  .south-wrap tbody tr { border-bottom-color: var(--border-south); }
+  tbody tr:last-child { border-bottom: none; }
+  .north-wrap tbody tr:hover { background: rgba(0,232,204,.04); }
+  .south-wrap tbody tr:hover { background: rgba(255,144,64,.04); }
+  td { padding: 14px 15px; font-size: .87rem; font-weight: 300; color: var(--text); vertical-align: middle; line-height: 1.5; }
+  .rank { font-family: 'phetsarath ot', serif; font-size: .72rem; color: rgba(255,255,255,.18); text-align: center; width: 30px; }
+  .country { font-weight: 500; color: #fff; white-space: nowrap; }
+  .flag { font-size: 1.2rem; margin-right: 7px; }
+  .budget { font-weight: 500; color: var(--gold); white-space: nowrap; font-size: .81rem; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: .73rem; font-weight: 500; white-space: nowrap; }
+  .b-cheapest { background: rgba(0,232,204,.14);  color: var(--aurora-n1); border: 1px solid rgba(0,232,204,.3); }
+  .b-mid      { background: rgba(240,192,96,.12);  color: var(--gold);      border: 1px solid rgba(240,192,96,.3); }
+  .b-high     { background: rgba(110,84,181,.18);  color: #b89dd4;          border: 1px solid rgba(110,84,181,.35); }
+  .b-highest  { background: rgba(255,80,80,.12);   color: #ff9898;          border: 1px solid rgba(255,80,80,.3); }
+  .b-extreme  { background: rgba(200,50,255,.13);  color: #df90ff;          border: 1px solid rgba(200,50,255,.35); }
+  .chance { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .dots   { display: flex; gap: 3px; }
+  .dot    { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.13); }
+  .north-wrap .dot.on { background: var(--aurora-n1); box-shadow: 0 0 5px var(--aurora-n1); }
+  .south-wrap .dot.on { background: var(--aurora-s1); box-shadow: 0 0 5px var(--aurora-s1); }
+  .chance-lbl { font-size: .76rem; color: var(--muted); }
+  .hl { color: #aec8e0; font-size: .82rem; }
+  footer { text-align: center; margin-top: 36px; color: var(--muted); font-size: .78rem; font-weight: 300; opacity: .65; line-height: 1.8; }
+  @media (max-width:600px) { body { padding: 24px 10px 50px; } th,td { padding: 11px 9px; } }
+</style>
+</head>
+<body>
+<div class="aurora-top"></div>
+<div class="aurora-bottom"></div>
+
+<div class="container">
+
+  <header>
+    <div class="title-sup">Aurora Travel Guide · ຄູ່ມືທ່ຽວເບິ່ງແສງອໍໂຣຣາ</div>
+    <div class="title-main">ປຽບທຽບຈຸດໝາຍປາຍທາງເບິ່ງແສງອໍໂຣຣາ</div>
+    <div class="subtitle">
+      ກວມເອົາທັງຊີກໂລກເໜືອ (Aurora Borealis) ແລະ ຊີກໂລກໃຕ້ (Aurora Australis)<br>
+      ງົບປະມານໂດຍປະມານ ລວມຄ່າປີ້ຍົນ ແລະ ທີ່ພັກ · ສໍາລັບນັກທ່ອງທ່ຽວ
+    </div>
+    <div class="divider"></div>
+  </header>
+
+  <!-- NORTH -->
+  <div class="section-label north">
+    <div class="line"></div>
+    <div class="pill">🌌 Aurora Borealis · ຊີກໂລກເໜືອ (Sep – Mar)</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="table-wrap north-wrap">
+    <table>
+      <thead class="north-head"><tr>
+        <th>#</th><th>ປະເທດ / ເມືອງ</th><th>ງົບປະມານ (ບາດ)</th>
+        <th>ລະດັບລາຄາ</th><th>ໂອກາດເຫັນແສງ</th><th>ຈຸດເດັ່ນ</th>
+      </tr></thead>
+      <tbody>
+
+        <tr>
+          <td class="rank">01</td>
+          <td class="country"><span class="flag">🇷🇺</span>Russia · Murmansk</td>
+          <td class="budget">50,000 – 75,000</td>
+          <td><span class="badge b-cheapest">ຖືກທີ່ສຸດ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div><span class="chance-lbl">ສູງຫຼາຍ</span></div></td>
+          <td class="hl">ຖືກທີ່ສຸດ · ບໍ່ຕ້ອງຂໍວີຊ່າ (ບາງປະເທດ) · ບັນຍາກາດແມ່ນອາກາດໜາວຈັດ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">02</td>
+          <td class="country"><span class="flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>Scotland</td>
+          <td class="budget">75,000 – 110,000</td>
+          <td><span class="badge b-mid">ປານກາງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div><span class="chance-lbl">ຕ່ຳ–ປານກາງ</span></div></td>
+          <td class="hl">ຄ່າຄອງຊີບໂອເຄ · ບັນຍາກາດສວຍງາມ · ຕ້ອງລຸ້ນໃຫ້ທ້ອງຟ້າເປີດ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">03</td>
+          <td class="country"><span class="flag">🇳🇴</span>Norway · Tromsø</td>
+          <td class="budget">85,000 – 130,000</td>
+          <td><span class="badge b-high">ສູງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div><span class="chance-lbl">ສູງຫຼາຍ</span></div></td>
+          <td class="hl">ເມືອງສວຍງາມ · ທົວລ່ອງເຮືອເບິ່ງປາວານ · ເດີນທາງສະດວກ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">04</td>
+          <td class="country"><span class="flag">🇸🇪</span>Sweden · Abisko</td>
+          <td class="budget">85,000 – 120,000</td>
+          <td><span class="badge b-high">ສูງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div><span class="chance-lbl">ສູງຫຼາຍ</span></div></td>
+          <td class="hl">"Blue Hole" ທ້ອງຟ້າແຈ້ງເປັນພິເສດ · ນັ່ງລົດໄຟສາຍໂຣແມນຕິກ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">05</td>
+          <td class="country"><span class="flag">🇫🇮</span>Finland · Lapland</td>
+          <td class="budget">90,000 – 135,000</td>
+          <td><span class="badge b-high">ສູງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span class="chance-lbl">ສູງ</span></div></td>
+          <td class="hl">Glass Igloo · ໝູ່ບ້ານຊານຕາຄລອດ · ຂີ່ກວາງເຣນເດຍ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">06</td>
+          <td class="country"><span class="flag">🇮🇸</span>Iceland</td>
+          <td class="budget">95,000 – 140,000</td>
+          <td><span class="badge b-high">ສູງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span class="chance-lbl">ສູງ</span></div></td>
+          <td class="hl">ທິວທັດອະລັງການ · ນ້ຳຕົກ · ພູເຂົາໄຟ · ຂັບລົດທ່ຽວເອງມ່ວນ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">07</td>
+          <td class="country"><span class="flag">🇨🇦</span>Canada · Yellowknife</td>
+          <td class="budget">110,000 – 150,000</td>
+          <td><span class="badge b-high">ສູງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div><span class="chance-lbl">ສູງຫຼາຍ (90%+)</span></div></td>
+          <td class="hl">ໂອກາດເຫັນສູງທີ່ສຸດໃນໂລກ · ໝູ່ບ້ານທີປີ · ໜາວສຸດຂົ້ວ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">08</td>
+          <td class="country"><span class="flag">🇺🇸</span>USA · Alaska</td>
+          <td class="budget">110,000 – 160,000</td>
+          <td><span class="badge b-high">ສູງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span class="chance-lbl">ສູງ</span></div></td>
+          <td class="hl">ອາບນ້ຳພຸຮ້ອນກາງຫິມະ · ທຳມະຊາດກວ້າງໃຫຍ່ · ຄ່າປີ້ຍົນສູງ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">09</td>
+          <td class="country"><span class="flag">🇩🇰</span>Faroe Islands</td>
+          <td class="budget">120,000 – 170,000</td>
+          <td><span class="badge b-high">ສູງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span class="chance-lbl">ປານກາງ</span></div></td>
+          <td class="hl">ພູມສັນຖານແປກຕາ · ງຽບສະຫງົບ · ຕ້ອງລຸ້ນສະພາບອາກາດ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">10</td>
+          <td class="country"><span class="flag">🇬🇱</span>Greenland</td>
+          <td class="budget">180,000 – 250,000+</td>
+          <td><span class="badge b-highest">ແພງທີ່ສຸດ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span class="chance-lbl">ສູງ</span></div></td>
+          <td class="hl">ອຸດົມສົມບູນແລະສະຫງົບທີ່ສຸດ · ບັນຍາກາດນ້ຳແຂງຂົ້ວໂລກ · ເດີນທາງຍາກແລະແພງ</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SOUTH -->
+  <div class="section-label south">
+    <div class="line"></div>
+    <div class="pill">🌠 Aurora Australis · ຊີກໂລກໃຕ້ (Mar – Sep)</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="table-wrap south-wrap">
+    <table>
+      <thead class="south-head"><tr>
+        <th>#</th><th>ປະເທດ / ເມືອງ</th><th>ງົບປະມານ (ບາດ)</th>
+        <th>ລະດັບລາຄา</th><th>ໂອກາດເຫັນແສງ</th><th>ຈຸດເດັ່ນ</th>
+      </tr></thead>
+      <tbody>
+
+        <tr>
+          <td class="rank">11</td>
+          <td class="country"><span class="flag">🇦🇺</span>Australia · Tasmania</td>
+          <td class="budget">80,000 – 120,000</td>
+          <td><span class="badge b-high">ສູງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div><span class="chance-lbl">ປານກາງ</span></div></td>
+          <td class="hl">ຈຸດໃຕ້ສຸດຂອງອົດສະຕຣາລີ · ທະເລສາບ Cradle Mtn ສວຍງາມ · ເດີນທາງງ່າຍທີ່ສຸດໃນຊີກໃຕ້</td>
+        </tr>
+
+        <tr>
+          <td class="rank">12</td>
+          <td class="country"><span class="flag">🇦🇷</span>Argentina · Ushuaia</td>
+          <td class="budget">100,000 – 150,000</td>
+          <td><span class="badge b-high">ສູງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span class="chance-lbl">ສູງ</span></div></td>
+          <td class="hl">"ເມືອງປາຍໂລກ" Fin del Mundo · ລ່ອງເຮືອ Beagle Channel · ປະຕູສູ່ແອນຕາກຕິກາ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">13</td>
+          <td class="country"><span class="flag">🇳🇿</span>New Zealand · Queenstown / Stewart Is.</td>
+          <td class="budget">110,000 – 165,000</td>
+          <td><span class="badge b-high">ສູງ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span class="chance-lbl">ສູງ</span></div></td>
+          <td class="hl">ທິວທັດສວຍອະລັງການ · ເສັ້ນທາງຜະຈົນໄພຫຼາກຫຼາຍ · ແສງໃຕ້ແຄມທະເລສາບ</td>
+        </tr>
+
+        <tr>
+          <td class="rank">14</td>
+          <td class="country"><span class="flag">🇦🇶</span>Antarctica</td>
+          <td class="budget">600,000 – 1,500,000+</td>
+          <td><span class="badge b-extreme">ແພງສຸດຂີດ</span></td>
+          <td><div class="chance"><div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div><span class="chance-lbl">ສູງຫຼາຍ</span></div></td>
+          <td class="hl">ປະສົບການທີ່ຫາຍາກທີ່ສຸດໃນໂລກ · ເພນກວິນ · ທະວີບນ້ຳແຂງ · ທົວລ່ອງເຮືອ Expedition</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    ລຽງຕາມງົບປະມານພາຍໃນແຕ່ລະຊີກໂລກ · ລາຄາໂດຍປະມານລວມຄ່າປີ້ຍົນ ແລະ ທີ່ພັກ<br>
+    ✦ Aurora Borealis Season: Sep – Mar &nbsp;|&nbsp; Aurora Australis Season: Mar – Sep<br>
+    ກວດສອບເງື່ອນໄຂວີຊາປັດຈຸບັນກ່ອນການເດີນທາງທຸກຄັ້ງ
+  </footer>
+
+</div>
+</body>
+</html>

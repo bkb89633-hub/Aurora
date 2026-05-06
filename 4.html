@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<title>ຕາຕະລາງເວລາເບິ່ງແສງເໜືອ-ແສງໃຕ້</title>
+
+<style>
+body {
+    font-family: phetsarath ot;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color: white;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+th {
+    background-color: rgba(0,0,0,0.4);
+}
+
+tr:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+</style>
+
+</head>
+<body>
+
+<h1>🌌 ຕາຕະລາງເວລາທີ່ດີທີ່ສຸດໃນການເບິ່ງແສງເໜືອ & ແສງໃຕ້</h1>
+
+<table id="auroraTable">
+    <thead>
+        <tr>
+            <th>ປະເທດ</th>
+            <th>ປະເພດແສງ</th>
+            <th>ເວລາທີ່ດີທີ່ສຸດ</th>
+            <th>ເດືອນທີ່ແນະນຳ</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+
+const auroraData = [
+    {country:"ນໍເວ", type:"ແສງເໜືອ", time:"21:00 - 02:00", months:"ກັນຍາ - ມີນາ"},
+    {country:"ຟິນແລນ", type:"ແສງເໜືອ", time:"21:00 - 01:00", months:"ກັນຍາ - ມີນາ"},
+    {country:"ການາດາ", type:"ແສງເໜືອ", time:"20:00 - 02:00", months:"ຕຸລາ - ມີນາ"},
+    {country:"ໄອສແລນ", type:"ແສງເໜືອ", time:"21:00 - 02:00", months:"ກັນຍາ - ເມສາ"},
+    {country:"ສະຫະລັດ (Alaska)", type:"ແສງເໜືອ", time:"21:00 - 02:00", months:"ກັນຍາ - ມີນາ"},
+    {country:"ສະວີເດນ", type:"ແສງເໜືອ", time:"21:00 - 01:00", months:"ກັນຍາ - ມີນາ"},
+    {country:"ສະກັອດແລນ", type:"ແສງເໜືອ", time:"22:00 - 01:00", months:"ຕຸລາ - ມີນາ"},
+    {country:"ເດນມາກ (Faroe)", type:"ແສງເໜືອ", time:"22:00 - 01:00", months:"ຕຸລາ - ມີນາ"},
+    {country:"ກຣີນແລນ", type:"ແສງເໜືອ", time:"20:00 - 02:00", months:"ກັນຍາ - ເມສາ"},
+    {country:"ຣັດເຊຍ", type:"ແສງເໜືອ", time:"21:00 - 02:00", months:"ກັນຍາ - ມີນາ"},
+
+    {country:"ນິວຊີແລນ", type:"ແສງໃຕ້", time:"22:00 - 03:00", months:"ມີນາ - ກັນຍາ"},
+    {country:"ອາເຈນຕິນາ", type:"ແສງໃຕ້", time:"22:00 - 03:00", months:"ເມສາ - ກັນຍາ"},
+    {country:"ແອນຕາກຕິກາ", type:"ແສງໃຕ້", time:"24 ຊົ່ວໂມງ (ລະດູໜາວ)", months:"ມີນາ - ກັນຍາ"},
+    {country:"ອົດສະຕາລີ (Tasmania)", type:"ແສງໃຕ້", time:"22:00 - 02:00", months:"ມີນາ - ກັນຍາ"}
+];
+
+const tableBody = document.querySelector("#auroraTable tbody");
+
+auroraData.forEach(item => {
+    let row = `
+        <tr>
+            <td>${item.country}</td>
+            <td>${item.type}</td>
+            <td>${item.time}</td>
+            <td>${item.months}</td>
+        </tr>
+    `;
+    tableBody.innerHTML += row;
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora — ແສງເໜືອ/ໃຕ້</title>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Phetsarath OT', phetsarath ot, sans-serif;
+    background: #020b18;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* ===== STARS ===== */
+#stars { position:fixed; inset:0; z-index:0; }
+
+/* ===== AURORA BANDS ===== */
+.aurora-wrap {
+    position:fixed; inset:0; z-index:1;
+    pointer-events:none; overflow:hidden;
+}
+.aurora-band {
+    position:absolute;
+    width:200%; height:55%;
+    top:-10%; left:-50%;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0;
+    mix-blend-mode:screen;
+    animation:auroraPulse 8s ease-in-out infinite;
+}
+.ab1 {
+    background: linear-gradient(135deg,#00fff0,#0066ff,transparent);
+    animation-delay:0s;
+}
+.ab2 {
+    background: linear-gradient(135deg,transparent,#00ff88,#7b2fff);
+    top:-5%; animation-delay:2.5s; animation-duration:10s;
+}
+.ab3 {
+    background: linear-gradient(135deg,#ff00cc,transparent,#00fff0);
+    top:-20%; animation-delay:5s; animation-duration:12s;
+}
+@keyframes auroraPulse {
+    0%   { opacity:0;    transform:scaleX(1)   scaleY(1)   translateY(0px); }
+    25%  { opacity:0.5;  transform:scaleX(1.05) scaleY(1.15) translateY(12px); }
+    55%  { opacity:0.65; transform:scaleX(0.95) scaleY(1.2) translateY(-8px); }
+    80%  { opacity:0.4;  transform:scaleX(1.08) scaleY(1.05) translateY(18px); }
+    100% { opacity:0;    transform:scaleX(1)   scaleY(1)   translateY(0px); }
+}
+
+/* ===== BOX (same as original, enhanced) ===== */
+.box {
+    position:relative; z-index:10;
+    background: rgba(0,0,0,0.7);
+    padding: 40px 44px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow:
+        0 0 25px #00f2ff,
+        0 0 70px rgba(0,242,255,0.15),
+        0 0 130px rgba(123,47,255,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+    border: 1px solid rgba(0,242,255,0.2);
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+    animation: cardIn 1s cubic-bezier(0.22,1,0.36,1) both;
+    min-width: 300px;
+}
+@keyframes cardIn {
+    from { opacity:0; transform:translateY(36px) scale(0.95); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* shimmer line on top */
+.box::before {
+    content:'';
+    position:absolute; top:0; left:-100%; width:100%; height:2px;
+    background:linear-gradient(90deg,transparent,#00fff0,#00ff88,transparent);
+    animation:shimmer 2.8s linear infinite;
+}
+@keyframes shimmer { from{left:-100%} to{left:200%} }
+
+/* ===== TITLE ===== */
+.box h2 {
+    font-family: 'Phetsarath OT', phetsarath ot, sans-serif;
+    font-size: 1.45rem;
+    background: linear-gradient(90deg,#00fff0,#00ff88,#7b2fff,#00fff0);
+    background-size:300% 100%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    animation:gradMove 4s linear infinite;
+    margin-bottom: 10px;
+}
+@keyframes gradMove {
+    from{background-position:0%} to{background-position:300%}
+}
+
+/* ===== TYPEWRITER ===== */
+.tw-wrap {
+    min-height:26px;
+    margin: 10px 0 22px;
+}
+#tw {
+    font-size:0.88rem;
+    color:rgba(0,242,255,0.75);
+    border-right:2px solid #00f2ff;
+    white-space:nowrap;
+    overflow:hidden;
+    display:inline-block;
+    animation:blink 0.75s step-end infinite;
+    font-family:'Phetsarath OT', phetsarath ot, sans-serif;
+}
+@keyframes blink { 50%{border-color:transparent} }
+
+/* ===== BUTTON (same as original, enhanced) ===== */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #00f2ff, #00ff88);
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Phetsarath OT', phetsarath ot, sans-serif;
+    color: #020b18;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 16px rgba(0,242,255,0.5);
+    letter-spacing:0.03em;
+}
+button:hover {
+    transform:translateY(-2px);
+    box-shadow:0 0 32px rgba(0,242,255,0.8), 0 6px 20px rgba(0,0,0,0.4);
+}
+button:active { transform:translateY(1px); }
+
+/* ripple */
+.ripple {
+    position:absolute; border-radius:50%;
+    background:rgba(255,255,255,0.4);
+    transform:scale(0);
+    animation:rippleAnim 0.5s linear;
+    pointer-events:none;
+}
+@keyframes rippleAnim { to{transform:scale(4);opacity:0} }
+
+/* ===== SOUND BUTTON ===== */
+.sound-btn {
+    position:fixed; bottom:20px; right:20px; z-index:100;
+    width:42px; height:42px; border-radius:50%;
+    border:1px solid rgba(0,242,255,0.3);
+    background:rgba(2,11,24,0.85);
+    color:#00f2ff; font-size:1.15rem;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(10px);
+    transition:box-shadow 0.2s;
+    animation:cardIn 1s 1.5s both;
+}
+.sound-btn:hover { box-shadow:0 0 18px rgba(0,242,255,0.6); }
+.sound-btn.muted { color:rgba(255,255,255,0.25); border-color:rgba(255,255,255,0.1); }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="aurora-wrap">
+    <div class="aurora-band ab1"></div>
+    <div class="aurora-band ab2"></div>
+    <div class="aurora-band ab3"></div>
+</div>
+
+<div class="box">
+    <h2>📚 Aurora(ແສງເໜືອ/ໃຕ້)</h2>
+    <div class="tw-wrap"><span id="tw"></span></div>
+    <button onclick="enter(event)">ເຂົ້າເບິ່ງເວັບ</button>
+</div>
+
+<button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
+
+<script>
+// ===== ORIGINAL FUNCTION (unchanged) =====
+function enter(e){
+    // ripple effect
+    const btn = e.currentTarget;
+    const rect = btn.getBoundingClientRect();
+    const rip = document.createElement('span');
+    rip.className = 'ripple';
+    const size = Math.max(rect.width, rect.height);
+    rip.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+    btn.appendChild(rip);
+    playClick();
+    setTimeout(() => {
+        localStorage.setItem("login","true");
+        window.location.href = "22.html";
+    }, 300);
+}
+
+// ===== STARS =====
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [];
+
+function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize();
+window.addEventListener('resize', () => { resize(); initStars(); });
+
+function initStars(){
+    stars = [];
+    const n = Math.floor(W * H / 2800);
+    for(let i=0;i<n;i++) stars.push({
+        x:Math.random()*W, y:Math.random()*H,
+        r:Math.random()*1.4+0.3,
+        speed:Math.random()*0.007+0.002,
+        phase:Math.random()*Math.PI*2
+    });
+}
+initStars();
+
+// shooting stars
+function spawnShoot(){
+    const el = document.createElement('div');
+    el.style.cssText = `position:fixed;z-index:2;pointer-events:none;width:2px;height:2px;border-radius:50%;background:white;opacity:0;
+        left:${Math.random()*W*0.7}px;top:${Math.random()*H*0.35}px;`;
+    const after = document.createElement('div');
+    after.style.cssText = 'position:absolute;top:50%;right:0;transform:translateY(-50%);width:90px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0.9),transparent);';
+    el.appendChild(after);
+    document.body.appendChild(el);
+    const a = (28 + Math.random()*18)*Math.PI/180;
+    const d = 220 + Math.random()*200;
+    el.animate([
+        {opacity:0,transform:'translate(0,0)'},
+        {opacity:1,transform:`translate(${Math.cos(a)*d*0.05}px,${Math.sin(a)*d*0.05}px)`,offset:0.04},
+        {opacity:0.85,transform:`translate(${Math.cos(a)*d*0.92}px,${Math.sin(a)*d*0.92}px)`,offset:0.96},
+        {opacity:0,transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`}
+    ], {duration:650+Math.random()*350,easing:'ease-in'}).onfinish = ()=>el.remove();
+}
+setInterval(spawnShoot, 3000);
+
+let t=0;
+(function loop(){
+    t+=0.016;
+    ctx.clearRect(0,0,W,H);
+    for(const s of stars){
+        const a = (Math.sin(t*s.speed+s.phase)*0.4+0.6)*0.85;
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(255,255,255,${a})`;
+        ctx.fill();
+    }
+    requestAnimationFrame(loop);
+})();
+
+// ===== TYPEWRITER =====
+const phrases = [
+    'ຍິນດີຕ້ອນຮັບສູ່ລະບົບ Aurora ✨',
+    'ແສງສະຫວ່າງຈາກຂົ້ວໂລກ 🌌',
+    'ກະລຸນາກົດປຸ່ມເຂົ້າສູ່ລະບົບ',
+    'Northern & Southern Lights 💙',
+];
+let pi=0, ci=0, del=false, wait=0;
+const twEl = document.getElementById('tw');
+function typeStep(){
+    if(wait>0){wait--;setTimeout(typeStep,80);return;}
+    const ph=phrases[pi];
+    if(!del){ twEl.textContent=ph.slice(0,++ci); if(ci===ph.length){del=true;wait=32;} }
+    else    { twEl.textContent=ph.slice(0,--ci); if(ci===0){del=false;pi=(pi+1)%phrases.length;wait=10;} }
+    setTimeout(typeStep, del?36:72);
+}
+setTimeout(typeStep, 1000);
+
+// ===== SOUND =====
+let ac=null, soundOn=true;
+function getAC(){ if(!ac) ac=new(window.AudioContext||window.webkitAudioContext)(); return ac; }
+
+function playAmbient(){
+    if(!soundOn) return;
+    const a=getAC();
+    [130.8,164.8,196,261.6].forEach((f,i)=>{
+        const o=a.createOscillator(), g=a.createGain();
+        o.type='sine'; o.frequency.value=f;
+        g.gain.setValueAtTime(0,a.currentTime);
+        g.gain.linearRampToValueAtTime(0.035,a.currentTime+1+i*0.25);
+        g.gain.linearRampToValueAtTime(0,a.currentTime+5);
+        o.connect(g); g.connect(a.destination);
+        o.start(); o.stop(a.currentTime+5);
+    });
+}
+function playClick(){
+    if(!soundOn) return;
+    const a=getAC(), o=a.createOscillator(), g=a.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(880,a.currentTime);
+    o.frequency.exponentialRampToValueAtTime(440,a.currentTime+0.15);
+    g.gain.setValueAtTime(0.12,a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.28);
+    o.connect(g); g.connect(a.destination);
+    o.start(); o.stop(a.currentTime+0.3);
+}
+function toggleSound(){
+    soundOn=!soundOn;
+    const b=document.getElementById('soundBtn');
+    b.textContent=soundOn?'🔊':'🔇';
+    b.classList.toggle('muted',!soundOn);
+    if(soundOn) playAmbient();
+}
+document.addEventListener('click',()=>playAmbient(),{once:true});
+</script>
+</body>
+</html>
